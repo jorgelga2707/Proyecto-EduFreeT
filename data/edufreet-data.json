@@ -1,0 +1,67 @@
+{
+    "materias": [
+        { "id": 1, "nombre": "Matemática", "horas": 20 },
+        { "id": 2, "nombre": "Programación", "horas": 25 },
+        { "id": 3, "nombre": "Física", "horas": 18 },
+        { "id": 4, "nombre": "Química", "horas": 18 },
+        { "id": 5, "nombre": "Base de Datos", "horas": 22 },
+        { "id": 6, "nombre": "Diseño de Videojuegos", "horas": 30 },
+        { "id": 7, "nombre": "Algoritmos", "horas": 26 }
+    ],
+    "tutores": [
+        {
+        "id": 1,
+        "nombre": "Juan Pérez",
+        "materia": "Matemática",
+        "horarios": ["09:00", "11:00", "16:00"]
+        },
+        {
+        "id": 2,
+        "nombre": "María López",
+        "materia": "Matemática",
+        "horarios": ["14:00", "18:00"]
+        },
+        {
+        "id": 3,
+        "nombre": "Ana Torres",
+        "materia": "Programación",
+        "horarios": ["15:00", "17:00", "19:00"]
+        },
+        {
+        "id": 4,
+        "nombre": "Carlos Ruiz",
+        "materia": "Programación",
+        "horarios": ["10:00", "12:00"]
+        },
+        {
+        "id": 5,
+        "nombre": "Luis Mendoza",
+        "materia": "Base de Datos",
+        "horarios": ["16:00", "18:00"]
+        },
+        {
+        "id": 6,
+        "nombre": "Rosa Castillo",
+        "materia": "Física",
+        "horarios": ["09:00", "11:00"]
+        },
+        {
+        "id": 7,
+        "nombre": "Diego Ramos",
+        "materia": "Química",
+        "horarios": ["14:00", "16:00"]
+        },
+        {
+        "id": 8,
+        "nombre": "Valeria Núñez",
+        "materia": "Diseño de Videojuegos",
+        "horarios": ["17:00", "19:00"]
+        },
+        {
+        "id": 9,
+        "nombre": "Fernando Silva",
+        "materia": "Algoritmos",
+        "horarios": ["10:00", "12:00", "18:00"]
+        }
+    ]
+}

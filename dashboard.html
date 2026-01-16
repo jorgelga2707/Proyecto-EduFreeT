@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Dashboard | EduFreeT</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./CSS/chatbot.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+
+    <body class="bg-light body-navbar">
+
+        <script src="./JS/auth.js"></script>
+        <!--  
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <span class="navbar-brand fw-bold">EduFreeT</span>
+                <div class="ms-auto">
+                    <a href="logout.html" class="btn btn-light btn-sm">Cerrar sesión</a>
+                </div>
+            </div>
+        </nav>-->
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+            <div class="container">
+
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="./dashboard.html">
+                    🎓 EduFreeT
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarEduFreeT">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarEduFreeT">
+
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="./dashboard.html">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#tablaTutorias">Tutorías</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="./perfil.html">Perfil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="toggleChatbot()">Soporte</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="text-white small d-none d-lg-inline">
+                            👤 Estudiante
+                        </span>
+                        <a href="logout.html" class="btn btn-outline-light btn-sm">
+                            Cerrar sesión
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+
+        <div class="container my-4">
+
+            <div class="row mb-4">
+                <div class="col">
+                    <div class="card shadow-sm p-4">
+                        <h2 class="fw-bold" id="saludoUsuario">Bienvenido a EduFreeT 🎓</h2>
+                        <p class="text-muted mb-0">
+                            Has iniciado sesión correctamente. Desde este panel podrás acceder
+                            a tus tutorías, gestionar tu perfil y continuar con tu proceso de aprendizaje.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col">
+                    <div class="card shadow-sm p-4">
+                        <h4 class="fw-bold mb-3">👤 Información del Estudiante</h4>
+                        <p><strong>Nombre:</strong> <span id="dashNombre"></span></p>
+                        <p><strong>Usuario:</strong> <span id="dashUsuario"></span></p>
+                        <p><strong>Correo:</strong> <span id="dashCorreo"></span></p>
+                        <p><strong>Carrera:</strong> <span id="dashCarrera"></span></p>
+                        <p><strong>Nivel:</strong> <span id="dashNivel"></span></p>
+                        <p><strong>Teléfono:</strong> <span id="dashTelefono"></span></p>
+                        <p><strong>Sobre mí:</strong> <span id="dashBio"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4 text-center">
+                <div class="col-md-3">
+                    <div class="card shadow-sm p-3 h-100">
+                        <h5 class="fw-bold">Tutorías activas</h5>
+                        <p class="display-6 text-primary" id="countTutorias">0</p>
+                        <p class="text-muted">Sesiones programadas</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card shadow-sm p-3 h-100">
+                        <h5 class="fw-bold">Materias</h5>
+                        <p class="display-6 text-success" id="countMaterias">0</p>
+                        <p class="text-muted">Inscrito actualmente</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card shadow-sm p-3 h-100">
+                        <h5 class="fw-bold">Horas aprendidas</h5>
+                        <p class="display-6 text-warning" id="countHoras">0</p>
+                        <p class="text-muted">Tiempo acumulado</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card shadow-sm p-3 h-100">
+                        <h5 class="fw-bold">Estado</h5>
+                        <p class="fs-4 text-info">Activo</p>
+                        <p class="text-muted">Cuenta verificada</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card shadow-sm p-4 h-100">
+                        <h5 class="fw-bold text-center mb-3">📚 Materias Inscritas</h5>
+                        <div class="chart-container">
+                            <canvas id="graficoMaterias"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card shadow-sm p-4 h-100">
+                        <h5 class="fw-bold text-center mb-3">⏱️ Horas de Aprendizaje</h5>
+                        <div class="chart-container">
+                            <canvas id="graficoHoras"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col">
+                    <div class="card shadow-sm p-4">
+                        <h4 class="fw-bold mb-3">📅 Próximas Tutorías</h4>
+                        <div class="table-responsive">
+                            <table class="table table-striped align-middle">
+                                <thead class="table-primary">
+                                <tr>
+                                    <th>Materia</th>
+                                    <th>Tutor</th>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Estado</th>
+                                </tr>
+                                </thead>
+                                <tbody id="tablaTutorias"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="card shadow-sm p-4 h-100">
+                        <h5 class="fw-bold">📚 Buscar tutor</h5>
+
+                        <select id="selectMateria" class="form-select mb-2">
+                            <option value="">Seleccionar materia</option>
+                        </select>
+
+                        <select id="selectTutor" class="form-select mb-2" disabled>
+                            <option value="">Seleccionar tutor</option>
+                        </select>
+
+                        <select id="selectHorario" class="form-select mb-3" disabled>
+                            <option value="">Seleccionar horario</option>
+                        </select>
+
+                        <input 
+                            type="date" 
+                            id="selectFecha" 
+                            class="form-control mb-3"
+                        >
+
+                        <button class="btn btn-primary w-100 mb-2" id="btnBuscarTutor">
+                            Agregar tutoría
+                        </button>
+
+                        <button class="btn btn-outline-danger w-100" id="btnEliminarTutor">
+                            Eliminar tutoría
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow-sm p-4 h-100">
+                        <h5 class="fw-bold">🧑‍🎓 Mi perfil</h5>
+                        <p>Actualiza tus datos personales y preferencias.</p>
+                        <a href="./perfil.html" class="btn btn-outline-primary w-100">Ver perfil</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow-sm p-4 h-100">
+                        <h5 class="fw-bold">💬 Soporte</h5>
+                        <p>¿Tienes algún problema? Contáctanos.</p>
+                        <button class="btn btn-outline-secondary w-100" onclick="toggleChatbot()">Contactar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info text-center">
+                💡 <strong>Recuerda:</strong> EduFreeT es una plataforma gratuita creada
+                para fomentar el aprendizaje colaborativo.
+            </div>
+
+        </div>
+
+        <footer class="bg-dark text-white text-center py-3">
+            <p class="mb-0">© 2025 EduFreeT | Panel del estudiante</p>
+        </footer>
+
+        <div id="chatbot" class="chatbot shadow">
+            <div class="chatbot-header">
+                <span>🤖 Soporte EduFreeT</span>
+                <button onclick="toggleChatbot()">✖</button>
+            </div>
+            <div id="chatbotMessages" class="chatbot-body">
+                <div class="bot-msg">
+                    Hola 👋 soy el asistente de EduFreeT.
+                    ¿En qué puedo ayudarte?
+                </div>
+            </div>
+            <div class="chatbot-footer">
+                <input id="chatInput" type="text" placeholder="Escribe tu mensaje...">
+                <button onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+
+        <script src="./JS/chatbot.js"></script>
+        <script src="./JS/dashboard.js"></script>
+    </body>
+</html>
