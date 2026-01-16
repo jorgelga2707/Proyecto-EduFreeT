@@ -1,4 +1,4 @@
-##Introduction
+## Introduction
 
 > The main page is a landing page were you can know more from the project and contact me, you have a login and the dashboard were you can see information of teachers and courses.
 
@@ -9,4 +9,4 @@
 - Interactivity is made with Javascript
 - This project is responsive.
 
-###End
+### End
